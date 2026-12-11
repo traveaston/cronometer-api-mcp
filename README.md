@@ -154,8 +154,8 @@ server. Leave the variable unset or blank for the full tool set.
 | `add_food_entry` | Log a food serving to the diary, optionally at a given time of day |
 | `update_food_entry` | Change a logged entry's amount or measure, or move it to another diary group |
 | `remove_food_entry` | Remove one or more diary entries: foods, exercises, notes or biometrics |
-| `add_custom_food` | Create a custom food with specified nutrition and optional barcodes |
-| `update_custom_food` | Edit a custom food in place: name, nutrition, serving size, or barcodes |
+| `add_custom_food` | Create a custom food with specified nutrition and optional barcodes and notes |
+| `update_custom_food` | Edit a custom food in place: name, nutrition, serving size, barcodes, or notes |
 | `delete_custom_food` | Retire a custom food so it leaves search and the Custom Foods list (existing diary entries are kept) |
 | `delete_recipe` | Delete a recipe or saved meal: retired by default (diary entries are kept), or permanently, which also removes the diary entries that logged it |
 | `add_recipe` | Create a recipe from existing foods referenced by ID and gram weight |

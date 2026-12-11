@@ -773,6 +773,7 @@ class CronometerClient:
         serving_name: str = "1 serving",
         serving_grams: float = 100.0,
         barcodes: list[str] | None = None,
+        comments: str | None = None,
     ) -> dict:
         """Create a custom food in Cronometer.
 
@@ -793,6 +794,8 @@ class CronometerClient:
             barcodes: Product barcodes (EAN/UPC/GTIN) to attach; scanning one
                 in the app finds this food. Spaces and dashes are stripped and
                 the check digit verified; a bad code raises ValueError.
+            comments: Free-text notes, shown in the food's Notes field in the
+                app.
 
         Returns {"food_id": int, "measure_id": int | None}.
         """
@@ -845,7 +848,7 @@ class CronometerClient:
                 "retired": None,
                 "source": None,
                 "defaultMeasureId": 0,
-                "comments": None,
+                "comments": comments,
                 "alternateId": None,
                 # The first measure becomes the server-assigned default.
                 "measures": [
@@ -967,6 +970,7 @@ class CronometerClient:
         serving_grams: float | None = None,
         serving_quantity: float | None = None,
         barcodes: list[str] | None = None,
+        comments: str | None = None,
     ) -> dict:
         """Edit a user-created custom food in place.
 
@@ -988,7 +992,7 @@ class CronometerClient:
         so the per-unit weight changes.
 
         barcodes replaces the food's whole barcode list ([] clears it) and is
-        validated like create_custom_food's.
+        validated like create_custom_food's. comments replaces the food's notes.
 
         Returns {"food_id": int, "name": str}.
         """
@@ -1029,6 +1033,9 @@ class CronometerClient:
 
             if barcodes is not None:
                 food["barcodes"] = barcodes
+
+            if comments is not None:
+                food["comments"] = comments
 
             if name is not None:
                 old_name = food.get("name")

@@ -424,6 +424,22 @@ def test_update_custom_food_rejects_bad_barcode_before_fetch(tmp_path):
     assert state["payloads"] == []
 
 
+def test_update_custom_food_replaces_comments(tmp_path):
+    client, state = make_cold_client(tmp_path, [custom_food(comments="old"), OK])
+
+    client.update_custom_food(FOOD_ID, comments="new")
+
+    assert state["payloads"][1]["data"]["comments"] == "new"
+
+
+def test_update_custom_food_keeps_comments_when_not_passed(tmp_path):
+    client, state = make_cold_client(tmp_path, [custom_food(comments="old"), OK])
+
+    client.update_custom_food(FOOD_ID, name="Renamed")
+
+    assert state["payloads"][1]["data"]["comments"] == "old"
+
+
 def test_update_custom_food_refuses_database_foods(tmp_path):
     """Only user-created foods may be edited; a database food is rejected
     before anything is sent to add_food."""

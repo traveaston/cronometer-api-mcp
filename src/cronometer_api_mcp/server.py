@@ -972,6 +972,8 @@ def get_food_details(food_id: int) -> str:
             "barcodes": data.get("barcodes", []),
             "nutrients": data.get("nutrients", []),
         }
+        if data.get("comments"):
+            result["comments"] = data["comments"]
         if data.get("ingredients"):
             # Recipes and meals: in the shape add_recipe/update_recipe take.
             result["ingredients"] = [
@@ -1007,6 +1009,7 @@ def add_custom_food(
     serving_name: str = "1 serving",
     serving_grams: float = 100.0,
     barcodes: list[str] | None = None,
+    comments: str | None = None,
 ) -> str:
     """Create a custom food in Cronometer with specified nutrition.
 
@@ -1037,6 +1040,7 @@ def add_custom_food(
             then finds this food (search_foods does not match barcodes). The
             check digit is verified, so a misread digit is rejected rather
             than saved.
+        comments: Free-text notes, shown in the food's Notes field in the app.
     """
     try:
         client = _get_client()
@@ -1054,6 +1058,7 @@ def add_custom_food(
             serving_name=serving_name,
             serving_grams=serving_grams,
             barcodes=barcodes,
+            comments=comments,
         )
 
         # Fetch back to get the server-assigned measure_id
@@ -1089,6 +1094,7 @@ def update_custom_food(
     serving_grams: float | None = None,
     serving_quantity: float | None = None,
     barcodes: list[str] | None = None,
+    comments: str | None = None,
 ) -> str:
     """Edit an existing custom food (one you created) in place.
 
@@ -1132,6 +1138,8 @@ def update_custom_food(
         barcodes: Replaces the food's barcodes (see add_custom_food for the
             accepted formats); pass [] to remove them all. To add one, pass
             the current barcodes from get_food_details plus the new one.
+        comments: New free-text notes; replaces the food's current notes
+            (get_food_details returns them as "comments").
     """
     try:
         client = _get_client()
@@ -1151,6 +1159,7 @@ def update_custom_food(
             serving_grams=serving_grams,
             serving_quantity=serving_quantity,
             barcodes=barcodes,
+            comments=comments,
         )
         return _ok({"food_id": result["food_id"], "name": result["name"]})
     except Exception as e:

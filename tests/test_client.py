@@ -969,6 +969,22 @@ def test_create_custom_food_without_barcodes_sends_empty_list(tmp_path):
     assert state["payloads"][0]["data"]["barcodes"] == []
 
 
+def test_create_custom_food_sends_comments(tmp_path):
+    client, state = make_cold_client(tmp_path, [{"result": "SUCCESS", "id": 555}])
+
+    _create_test_food(client, comments="From the label")
+
+    assert state["payloads"][0]["data"]["comments"] == "From the label"
+
+
+def test_create_custom_food_without_comments_sends_null(tmp_path):
+    client, state = make_cold_client(tmp_path, [{"result": "SUCCESS", "id": 555}])
+
+    _create_test_food(client)
+
+    assert state["payloads"][0]["data"]["comments"] is None
+
+
 def test_create_custom_food_bad_barcode_raises_before_request(tmp_path):
     client, state = make_cold_client(tmp_path, [{"result": "SUCCESS", "id": 555}])
 
